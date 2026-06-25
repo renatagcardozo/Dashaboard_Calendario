@@ -1,0 +1,60 @@
+table 'Base Devolucoes'
+	lineageTag: 4207b744-f251-4bbc-8304-0e512950f0dc
+
+	column SKU
+		dataType: string
+		lineageTag: b8b9cdf8-2e45-449e-9945-cbeef2bdc541
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Quantidade Devolvida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae101ff-98a8-4966-9bb4-ab933c131ba1
+		summarizeBy: sum
+		sourceColumn: Quantidade Devolvida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loja
+		dataType: string
+		lineageTag: c5ccf6c7-40c3-4b39-9df0-fe4949afc702
+		summarizeBy: none
+		sourceColumn: Loja
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Data da Devolução'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a2c0f4bc-24d5-4486-9dae-471d02ceccdc
+		summarizeBy: none
+		sourceColumn: Data da Devolução
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Base Devolucoes-cb9dcb98-d0b2-48e9-9abd-e621c4e1715f' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\alonp\Dropbox\Hashtag (1)\Hashtag\Online\Conteúdos\Planilhas\Power BI\12-22\Base Devoluções.xlsx"), null, true),
+				    Devoluções_Sheet = Fonte{[Item="Devoluções",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Devoluções_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SKU", type text}, {"Quantidade Devolvida", Int64.Type}, {"Loja", type text}, {"Data da Devolução", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_QueryRelationships = {"columnCount":4,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/Base Devolucoes/Tipo Alterado.{SKU,0}","Section1/Base Devolucoes/Tipo Alterado.{Quantidade Devolvida,1}","Section1/Base Devolucoes/Tipo Alterado.{Loja,2}","Section1/Base Devolucoes/Tipo Alterado.{Data da Devolução,3}"],"ColumnCount":4,"KeyColumnNames":[],"ColumnIdentities":["Section1/Base Devolucoes/Tipo Alterado.{SKU,0}","Section1/Base Devolucoes/Tipo Alterado.{Quantidade Devolvida,1}","Section1/Base Devolucoes/Tipo Alterado.{Loja,2}","Section1/Base Devolucoes/Tipo Alterado.{Data da Devolução,3}"],"RelationshipInfo":[]}
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

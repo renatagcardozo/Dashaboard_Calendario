@@ -1,0 +1,21 @@
+relationship e5b38fad-e879-46e4-bb00-dde30d7e5518
+	fromColumn: 'Base Vendas'.SKU
+	toColumn: 'Cadastro Produtos'.SKU
+
+relationship f7fa9df1-ad06-49d4-b161-04e82e7d897b
+	fromColumn: 'Base Devolucoes'.SKU
+	toColumn: 'Cadastro Produtos'.SKU
+
+relationship 9e92828e-5292-477c-96aa-ceddffd16123
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Date
+	toColumn: LocalDateTable_ba258847-d5de-4de4-8b7e-124fb3db82d0.Date
+
+relationship 385b5b96-dc21-12d4-93c7-14b209bae7ad
+	fromColumn: 'Base Vendas'.'Data da Venda'
+	toColumn: Calendario.Date
+
+relationship ac8ce73c-5d0c-7687-c5d1-d66cb35d7d27
+	fromColumn: 'Base Devolucoes'.'Data da Devolução'
+	toColumn: Calendario.Date
+

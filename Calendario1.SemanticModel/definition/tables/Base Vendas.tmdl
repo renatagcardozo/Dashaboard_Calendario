@@ -1,0 +1,69 @@
+table 'Base Vendas'
+	lineageTag: 94c2862f-93a7-487f-98a3-213524a1220c
+
+	column SKU
+		dataType: string
+		lineageTag: 84be37ef-4482-4356-b24c-bcd82e58b7e7
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Tamanho Pedido'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a48fc12-53e4-4b07-b982-64fb0eab4896
+		summarizeBy: sum
+		sourceColumn: Tamanho Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loja
+		dataType: string
+		lineageTag: 15e1961f-7bf3-4d12-9955-27d6c98ed59d
+		summarizeBy: none
+		sourceColumn: Loja
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Data da Venda'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d179e86-e8c3-492c-b190-8edfdee98f42
+		summarizeBy: none
+		sourceColumn: Data da Venda
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Código Cliente'
+		dataType: int64
+		formatString: 0
+		lineageTag: b10c81b9-2d5e-462c-9173-2007464e630c
+		summarizeBy: sum
+		sourceColumn: Código Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Base Vendas-05f1c52b-2116-4be6-a3de-f5e22890da66' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\alonp\Dropbox\Hashtag (1)\Hashtag\Online\Conteúdos\Planilhas\Power BI\12-22\Base Vendas.xlsx"), null, true),
+				    Planilha1_Sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SKU", type text}, {"Tamanho Pedido", Int64.Type}, {"Loja", type text}, {"Data da Venda", type date}, {"Código Cliente", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_QueryRelationships = {"columnCount":5,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/Base Vendas/Tipo Alterado.{SKU,0}","Section1/Base Vendas/Tipo Alterado.{Tamanho Pedido,1}","Section1/Base Vendas/Tipo Alterado.{Loja,2}","Section1/Base Vendas/Tipo Alterado.{Data da Venda,3}","Section1/Base Vendas/Tipo Alterado.{Código Cliente,4}"],"ColumnCount":5,"KeyColumnNames":[],"ColumnIdentities":["Section1/Base Vendas/Tipo Alterado.{SKU,0}","Section1/Base Vendas/Tipo Alterado.{Tamanho Pedido,1}","Section1/Base Vendas/Tipo Alterado.{Loja,2}","Section1/Base Vendas/Tipo Alterado.{Data da Venda,3}","Section1/Base Vendas/Tipo Alterado.{Código Cliente,4}"],"RelationshipInfo":[]}
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

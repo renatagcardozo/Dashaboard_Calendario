@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Base Vendas","Base Devolucoes","Cadastro Produtos"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Base Vendas'
+ref table DateTableTemplate_7227a101-0c0b-4395-912b-0a12847ebe89
+ref table 'Base Devolucoes'
+ref table 'Cadastro Produtos'
+ref table Calendario
+ref table LocalDateTable_ba258847-d5de-4de4-8b7e-124fb3db82d0
+
+ref cultureInfo pt-BR
+

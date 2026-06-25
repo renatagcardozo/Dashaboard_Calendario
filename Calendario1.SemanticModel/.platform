@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Calendario1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6b337e89-c3f7-471d-a531-6c766f4b2b96"
+  }
+}

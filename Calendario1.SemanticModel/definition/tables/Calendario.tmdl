@@ -1,0 +1,51 @@
+table Calendario
+	lineageTag: 2dd2a649-e256-497f-802c-71d788dec758
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 8c9ac441-f674-4f44-a1e6-b06630d2549e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 9e92828e-5292-477c-96aa-ceddffd16123
+			defaultHierarchy: LocalDateTable_ba258847-d5de-4de4-8b7e-124fb3db82d0.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano = YEAR(Calendario[Date])
+		formatString: 0
+		lineageTag: bf998dab-f1c7-41bd-b91c-64562cb74615
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes = Calendario[Date].[MonthNo]
+		formatString: 0
+		lineageTag: 770cec87-dbe8-47a2-a69e-7bb93d79cb40
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mes' = Calendario[Date].[Mês]
+		lineageTag: 26e873b0-d07a-4db8-af38-1a318e5c8177
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre = Calendario[Date].[Trimestre]
+		lineageTag: edbb241b-ffa7-4c77-b81d-8010a389bbf5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = CALENDAR(DATE(2016,1,1), TODAY())
+
+	annotation PBI_Id = 1cf2947c0e8a4649b2d8e413fd5602a9
+

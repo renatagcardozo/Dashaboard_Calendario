@@ -1,0 +1,78 @@
+table 'Cadastro Produtos'
+	lineageTag: a17ec2a4-4435-433c-aafb-9275d49c8c55
+
+	column SKU
+		dataType: string
+		lineageTag: cc0141e8-959d-4ff2-9668-cea3d5a1f6d4
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Produto
+		dataType: string
+		lineageTag: 296e98cc-60d9-4efe-957f-387e135f2cdc
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Marca
+		dataType: string
+		lineageTag: 721b1d36-9ed0-42ce-b9c6-fb903a1314f9
+		summarizeBy: none
+		sourceColumn: Marca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Categoria
+		dataType: string
+		lineageTag: 18d78782-8cf6-471a-ae20-685d96721579
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Preco Unitario'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b4a6f24-7aa1-40f1-bf1a-30e1c48a9ca2
+		summarizeBy: sum
+		sourceColumn: Preco Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Unitario'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7635477f-b7cd-4c65-8a40-b496b8f13216
+		summarizeBy: sum
+		sourceColumn: Custo Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cadastro Produtos-2630a1f5-a0fa-4f00-9f6e-8c67d36072d6' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\alonp\Dropbox\Hashtag (1)\Hashtag\Online\Conteúdos\Planilhas\Power BI\12-22\Cadastro Produtos.xlsx"), null, true),
+				    Planilha1_Sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SKU", type text}, {"Produto", type text}, {"Marca", type text}, {"Categoria", type text}, {"Preco Unitario", Int64.Type}, {"Custo Unitario", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_QueryRelationships = {"columnCount":6,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/Cadastro Produtos/Tipo Alterado.{SKU,0}","Section1/Cadastro Produtos/Tipo Alterado.{Produto,1}","Section1/Cadastro Produtos/Tipo Alterado.{Marca,2}","Section1/Cadastro Produtos/Tipo Alterado.{Categoria,3}","Section1/Cadastro Produtos/Tipo Alterado.{Preco Unitario,4}","Section1/Cadastro Produtos/Tipo Alterado.{Custo Unitario,5}"],"ColumnCount":6,"KeyColumnNames":[],"ColumnIdentities":["Section1/Cadastro Produtos/Tipo Alterado.{SKU,0}","Section1/Cadastro Produtos/Tipo Alterado.{Produto,1}","Section1/Cadastro Produtos/Tipo Alterado.{Marca,2}","Section1/Cadastro Produtos/Tipo Alterado.{Categoria,3}","Section1/Cadastro Produtos/Tipo Alterado.{Preco Unitario,4}","Section1/Cadastro Produtos/Tipo Alterado.{Custo Unitario,5}"],"RelationshipInfo":[]}
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
